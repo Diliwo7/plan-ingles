@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan intensivo de inglés — B1 a C1 (12 semanas)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0D1414;
+  --surface: #151D1D;
+  --surface2: #1B2424;
+  --border: #232E2E;
+  --border2: #2C3838;
+  --text: #DCE4E2;
+  --muted: #7E938E;
+  --navy: #3D6EA8;
+  --navy-dim: #132233;
+  --navy-light: #6FA0D9;
+  --crimson: #B14A4A;
+  --crimson-dim: #2E1414;
+  --crimson-light: #DD8181;
+  --white: #EDF1EF;
+  --gold: #C9A04A;
+  --gold-dim: #2E2510;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; padding-bottom: 60px; }
+
+.hero { padding: 50px 24px 36px; text-align: center; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(61,110,168,0.10) 0%, transparent 70%); pointer-events: none; }
+.hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--navy-light); text-transform: uppercase; margin-bottom: 16px; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; color: var(--white); line-height: 1.15; max-width: 680px; margin: 0 auto 14px; }
+.hero h1 em { font-style: italic; color: var(--gold); font-weight: 300; }
+.hero-sub { color: var(--muted); max-width: 540px; margin: 0 auto; font-size: 13.5px; }
+
+.honest-box { max-width: 680px; margin: 24px auto 0; background: var(--crimson-dim); border: 1px solid rgba(177,74,74,0.3); border-radius: 8px; padding: 14px 18px; font-size: 12.5px; color: var(--crimson-light); line-height: 1.55; text-align: left; }
+.honest-box strong { color: var(--white); }
+
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.tab-btn { padding: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.tab-btn.active { background: var(--navy-dim); border-color: var(--navy); color: var(--navy-light); }
+.tab-btn:hover:not(.active) { border-color: var(--border2); color: var(--text); }
+
+.container { max-width: 760px; margin: 0 auto; padding: 28px 20px; }
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* TIMER */
+.timer-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px 24px; text-align: center; margin-bottom: 20px; }
+.timer-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.timer-display { font-family: 'JetBrains Mono', monospace; font-size: 56px; font-weight: 600; color: var(--white); margin-bottom: 18px; }
+.timer-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+.btn { padding: 9px 18px; font-family: 'Inter', sans-serif; font-size: 13px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 6px; color: var(--text); cursor: pointer; transition: all 0.15s; }
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--navy-dim); border-color: var(--navy); color: var(--navy-light); }
+.btn-danger { background: var(--crimson-dim); border-color: var(--crimson); color: var(--crimson-light); }
+.mode-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+.mode-btn { font-size: 11px; padding: 6px 14px; }
+.mode-btn.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.cycle-info { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.info-card h4 { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 6px; }
+.info-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+/* PRONUNCIATION CARD */
+.pron-card { background: var(--navy-dim); border: 1px solid rgba(61,110,168,0.3); border-radius: 10px; padding: 16px 18px; margin-bottom: 20px; }
+.pron-card h4 { font-size: 13px; font-weight: 500; color: var(--navy-light); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.pron-card p { font-size: 12.5px; color: var(--text); line-height: 1.6; margin-bottom: 6px; }
+.pron-card a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold); }
+
+/* WEEKS */
+.week-tabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px; }
+.wtab { flex-shrink: 0; padding: 6px 13px; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; color: var(--muted); cursor: pointer; }
+.wtab.active { background: var(--navy-dim); border-color: var(--navy); color: var(--navy-light); }
+.week-panel { display: none; }
+.week-panel.visible { display: block; }
+.week-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.week-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy-light); margin-bottom: 6px; }
+.week-card h3 { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.week-card .focus { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.task-list { list-style: none; }
+.task-list li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; cursor: pointer; user-select: none; }
+.task-list li:last-child { border-bottom: none; }
+.task-check { width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--border2); flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: all 0.15s; }
+.task-check.done { background: var(--navy); border-color: var(--navy); color: var(--bg); }
+.task-text.done { text-decoration: line-through; color: var(--muted); opacity: 0.6; }
+.task-pron { font-size: 11px; color: var(--gold); margin-left: 4px; }
+
+/* VOCAB */
+.vocab-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.vtab { flex: 1; padding: 8px 10px; font-size: 11.5px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; }
+.vtab.active { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+.vocab-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.word-chip { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; cursor: pointer; transition: all 0.15s; }
+.word-chip:hover { border-color: var(--navy); }
+.word-chip.learned { border-color: var(--navy); background: var(--navy-dim); }
+.word-chip .w-text { font-size: 13px; }
+.word-chip .w-ipa { font-size: 11px; color: var(--gold); font-family: 'JetBrains Mono', monospace; }
+.word-chip .w-link { font-size: 13px; color: var(--navy-light); }
+
+/* CALL SIMULATOR */
+.call-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+@media (max-width: 480px) { .call-grid { grid-template-columns: 1fr; } }
+.call-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; cursor: pointer; transition: all 0.15s; text-align: left; }
+.call-card:hover { border-color: var(--navy); background: var(--navy-dim); }
+.call-card .cc-icon { font-size: 22px; margin-bottom: 8px; }
+.call-card .cc-title { font-size: 13.5px; color: var(--white); font-weight: 500; margin-bottom: 4px; }
+.call-card .cc-level { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--gold); letter-spacing: 0.06em; }
+
+.call-active { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.call-header { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.call-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--navy-dim); border: 1px solid var(--navy); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.call-header-text { flex: 1; }
+.call-with { font-size: 14px; color: var(--white); font-weight: 500; }
+.call-status { font-size: 11.5px; color: var(--muted); }
+.call-end-btn { font-size: 11px; padding: 7px 12px; flex-shrink: 0; }
+
+.call-transcript { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding-right: 4px; }
+.bubble { max-width: 85%; padding: 10px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; }
+.bubble.caller { align-self: flex-start; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-bottom-left-radius: 3px; }
+.bubble.user { align-self: flex-end; background: var(--navy-dim); border: 1px solid var(--navy); color: var(--text); border-bottom-right-radius: 3px; }
+.bubble .b-speak { cursor: pointer; margin-left: 6px; font-size: 12px; }
+
+.correction-box { align-self: flex-end; max-width: 85%; background: var(--crimson-dim); border: 1px solid rgba(177,74,74,0.3); border-radius: 10px; padding: 9px 12px; font-size: 12px; color: var(--text); line-height: 1.6; }
+.correction-box .cb-row { margin-bottom: 6px; }
+.correction-box .cb-row:last-child { margin-bottom: 0; }
+.correction-box .cb-wrong { color: var(--crimson-light); }
+.correction-box .cb-right { color: #8FD19E; }
+.correction-box .cb-tip { color: var(--muted); font-size: 11px; }
+.correction-box.ok { background: var(--navy-dim); border-color: rgba(61,110,168,0.3); color: var(--navy-light); }
+
+.call-hint-row { display: flex; justify-content: center; }
+.call-hint-btn { font-size: 11px; padding: 6px 12px; }
+
+.call-input-row { display: flex; gap: 8px; align-items: center; }
+.call-input-row input[type=text] { flex: 1; background: var(--surface2); border: 1px solid var(--border2); border-radius: 6px; padding: 9px 12px; color: var(--text); font-size: 13px; font-family: 'Inter', sans-serif; }
+.call-input-row input[type=text]:focus { outline: none; border-color: var(--navy); }
+.mic-btn { width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.mic-btn.recording { background: var(--crimson-dim); border-color: var(--crimson); color: var(--crimson-light); animation: pulse-mic 1s infinite; }
+@keyframes pulse-mic { 0%,100% { box-shadow: 0 0 0 0 rgba(177,74,74,0.4); } 50% { box-shadow: 0 0 0 6px rgba(177,74,74,0.15); } }
+.mic-note { font-size: 11px; color: var(--muted); text-align: center; min-height: 14px; }
+
+.call-summary { display: flex; flex-direction: column; gap: 14px; }
+.vocab-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+.vocab-progress { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+
+/* PROGRESS */
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 10px; text-align: center; }
+.stat-box .label { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.stat-box .value { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 600; color: var(--white); }
+.mark-day-btn { width: 100%; padding: 12px; font-size: 14px; margin-bottom: 16px; }
+.history-log { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; max-height: 220px; overflow-y: auto; }
+.history-log h4 { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.history-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.history-row:last-child { border-bottom: none; }
+.history-row .d { color: var(--muted); }
+.history-row .v { color: var(--text); }
+
+.data-tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+footer { text-align: center; padding: 30px 20px 10px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; }
+footer span { color: var(--navy-light); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="hero-eyebrow">Plan intensivo · 12 semanas · acento británico</p>
+  <h1>De B1 a <em>las puertas de C1.</em></h1>
+  <p class="hero-sub">1 hora diaria, técnica Pomodoro, repetición espaciada y pronunciación RP (Received Pronunciation). Tu progreso se guarda en este archivo, en tu propio navegador.</p>
+  <div class="honest-box">
+    <strong>Una nota honesta:</strong> según los estándares de Cambridge, cada salto de nivel (B1→B2, B2→C1) requiere ~200 horas guiadas. En 3 meses a 1h/día tienes ~90 horas — menos de lo que pide un solo salto. Este plan te lleva a un <strong>B2 sólido con las bases de C1 ya puestas</strong>: vocabulario, estructuras y oído entrenado. Es el resultado más real y más ambicioso posible en este tiempo.
+  </div>
+</section>
+
+<div class="topbar">
+  <button class="tab-btn active" id="tab-timer" onclick="showTab('timer')">Pomodoro</button>
+  <button class="tab-btn" id="tab-weeks" onclick="showTab('weeks')">Plan semanal</button>
+  <button class="tab-btn" id="tab-vocab" onclick="showTab('vocab')">Vocabulario + pronunciación</button>
+  <button class="tab-btn" id="tab-call" onclick="showTab('call')">📞 Llamada simulada</button>
+  <button class="tab-btn" id="tab-progress" onclick="showTab('progress')">Mi progreso</button>
+</div>
+
+<div class="container">
+
+  <!-- TIMER -->
+  <div class="panel active" id="panel-timer">
+    <div class="timer-card">
+      <p class="timer-label" id="timer-label">Bloque de estudio</p>
+      <p class="timer-display" id="timer-display">25:00</p>
+      <div class="timer-btns">
+        <button class="btn btn-primary" onclick="startTimer()">▶ Iniciar</button>
+        <button class="btn" onclick="pauseTimer()">⏸ Pausar</button>
+        <button class="btn" onclick="resetTimer()">↺ Reiniciar</button>
+      </div>
+      <div class="mode-row">
+        <button class="btn mode-btn active" id="mode-study" onclick="setMode('study')">Estudio 25 min</button>
+        <button class="btn mode-btn" id="mode-break" onclick="setMode('break')">Descanso 5 min</button>
+      </div>
+      <p class="cycle-info">Pomodoros completados hoy: <span id="cycle-num">0</span> de 2</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Cómo se distribuye tu hora diaria</h4>
+      <p>2 pomodoros de 25 min (50 min de estudio activo) + 2 descansos de 5 min + 5 min de repaso rápido en repetición espaciada antes de cerrar. Cambia de actividad en cada pomodoro: gramática en el primero, listening o speaking en el segundo — eso ayuda mucho cuando te desconcentras fácil.</p>
+    </div>
+
+    <div class="pron-card">
+      <h4>🇬🇧 Acento británico — tu referencia diaria</h4>
+      <p>Cada palabra nueva en la pestaña <strong>Vocabulario</strong> tiene un botón 🔊 que reproduce su pronunciación en acento británico (RP) directamente en esta página, sin que tengas que abrir ningún diccionario. Escúchala y repítela en voz alta 3 veces antes de marcarla como aprendida.</p>
+      <p style="font-size:11px; color:var(--muted);">El sonido usa la voz nativa de tu navegador. Funciona mejor en Chrome o Edge; si no escuchas nada, revisa que el volumen del sistema esté activo y que el navegador tenga permiso de audio.</p>
+      <p><a href="https://www.youtube.com/@RussellEnglish" target="_blank">YouTube: Russell English — pronunciación RP explicada en detalle</a></p>
+      <p><a href="https://www.bbc.co.uk/learningenglish/english/features/pronunciation" target="_blank">BBC Learning English — Pronunciation Tips (acento británico oficial)</a></p>
+    </div>
+  </div>
+
+  <!-- WEEKS -->
+  <div class="panel" id="panel-weeks">
+    <div class="week-tabs" id="week-tabs"></div>
+    <div id="week-panels"></div>
+  </div>
+
+  <!-- VOCAB -->
+  <div class="panel" id="panel-vocab">
+    <div class="vocab-tabs">
+      <button class="vtab active" id="vtab-b1plus" onclick="showVocab('b1plus')">B1+ (sem 1-4)</button>
+      <button class="vtab" id="vtab-b2" onclick="showVocab('b2')">B2 (sem 5-9)</button>
+      <button class="vtab" id="vtab-c1" onclick="showVocab('c1')">C1 inicial (sem 10-12)</button>
+    </div>
+    <p class="vocab-note">Haz clic en cada palabra para marcarla como aprendida (se guarda automáticamente). Haz clic en 🔊 para escuchar la pronunciación en acento británico directamente aquí, sin salir de la página. Añade solo 3-5 palabras nuevas al día a tu repetición espaciada — no de golpe.</p>
+    <p class="vocab-progress" id="vocab-progress-label"></p>
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </div>
+
+  <!-- CALL SIMULATOR -->
+  <div class="panel" id="panel-call">
+    <div id="call-intro">
+      <div class="info-card">
+        <h4>📞 Practica conversaciones telefónicas reales</h4>
+        <p>Elige una llamada, escucha a la otra persona en acento británico y responde hablando (con el micrófono) o escribiendo. Recibirás correcciones de errores comunes después de cada respuesta. Es un detector de errores frecuentes en hispanohablantes, no un análisis gramatical completo — úsalo como calentamiento antes de hablar con personas reales.</p>
+      </div>
+      <div class="call-grid" id="call-grid"></div>
+    </div>
+
+    <div id="call-active" class="call-active" style="display:none;">
+      <div class="call-header">
+        <div class="call-avatar">📞</div>
+        <div class="call-header-text">
+          <p class="call-with" id="call-with-name">—</p>
+          <p class="call-status" id="call-status">Llamando…</p>
+        </div>
+        <button class="btn btn-danger call-end-btn" onclick="endCall(true)">Colgar</button>
+      </div>
+      <div class="call-transcript" id="call-transcript"></div>
+      <div class="call-hint-row" id="call-hint-row" style="display:none;">
+        <button class="btn call-hint-btn" onclick="toggleHint()">💡 Ver idea de respuesta</button>
+      </div>
+      <div class="call-input-row">
+        <button class="mic-btn" id="mic-btn" onclick="toggleMic()" title="Hablar por micrófono">🎙️</button>
+        <input type="text" id="call-text-input" placeholder="Escribe tu respuesta o usa el micrófono..." onkeydown="if(event.key==='Enter') submitCallResponse();">
+        <button class="btn btn-primary" onclick="submitCallResponse()">Enviar</button>
+      </div>
+      <p class="mic-note" id="mic-note"></p>
+    </div>
+
+    <div id="call-summary" class="call-summary" style="display:none;">
+      <div class="info-card">
+        <h4>✅ Llamada finalizada</h4>
+        <p id="call-summary-text"></p>
+      </div>
+      <button class="btn btn-primary" onclick="renderCallGrid()">📞 Practicar otra llamada</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="panel" id="panel-progress">
+    <div class="stat-grid">
+      <div class="stat-box"><p class="label">Días completados</p><p class="value" id="stat-days">0 / 84</p></div>
+      <div class="stat-box"><p class="label">Horas totales</p><p class="value" id="stat-hours">0 / 90</p></div>
+      <div class="stat-box"><p class="label">Racha actual</p><p class="value" id="stat-streak">0</p></div>
+      <div class="stat-box"><p class="label">Llamadas practicadas</p><p class="value" id="stat-calls">0</p></div>
+    </div>
+    <button class="btn btn-primary mark-day-btn" onclick="markDayDone()">✓ Marcar hoy como completado</button>
+
+    <div class="history-log">
+      <h4>Historial de sesiones</h4>
+      <div id="history-list"><p style="font-size:12px;color:var(--muted)">Aún no hay sesiones registradas.</p></div>
+    </div>
+
+    <div class="info-card">
+      <h4>Lo importante es no desistir</h4>
+      <p>Si un día no puedes hacer la hora completa, haz al menos un pomodoro de 25 minutos y márcalo igual. Un día corto es mejor que un día en cero. La racha importa más que la perfección.</p>
+    </div>
+
+    <div class="info-card">
+      <h4>Tus datos (base de datos local)</h4>
+      <p>Todo tu progreso —días, racha, palabras aprendidas— se guarda automáticamente en este navegador (localStorage), en este mismo archivo. Si abres el archivo en otro computador o navegador, no verás el mismo progreso: usa siempre el mismo archivo/navegador, o exporta tus datos como respaldo.</p>
+      <div class="data-tools">
+        <button class="btn" onclick="exportData()">⬇ Exportar mis datos (.json)</button>
+        <button class="btn" onclick="document.getElementById('import-file').click()">⬆ Importar datos</button>
+        <button class="btn btn-danger" onclick="resetAllData()">🗑 Reiniciar todo</button>
+      </div>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Plan personal de inglés · <span>tus datos viven en este archivo</span> · acento británico de referencia
+</footer>
+
+<script>
+const STORE_KEY = 'planIngles_v1';
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return { history: [], learnedWords: [], totalHours: 0 };
+}
+
+function saveStore() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+}
+
+let store = loadStore();
+
+function showTab(name) {
+  ['timer','weeks','vocab','call','progress'].forEach(t => {
+    document.getElementById('panel-'+t).classList.toggle('active', t===name);
+    document.getElementById('tab-'+t).classList.toggle('active', t===name);
+  });
+  if (name === 'progress') renderProgress();
+  if (name === 'call') renderCallGrid();
+}
+
+let mode = 'study';
+let seconds = 25*60;
+let timerInterval = null;
+let running = false;
+let cyclesToday = 0;
+
+function formatTime(s) {
+  const m = Math.floor(s/60);
+  const sec = s%60;
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+
+function setMode(m) {
+  mode = m;
+  seconds = (m==='study') ? 25*60 : 5*60;
+  document.getElementById('timer-display').textContent = formatTime(seconds);
+  document.getElementById('timer-label').textContent = (m==='study') ? 'Bloque de estudio' : 'Descanso';
+  document.getElementById('mode-study').classList.toggle('active', m==='study');
+  document.getElementById('mode-break').classList.toggle('active', m==='break');
+  clearInterval(timerInterval);
+  running = false;
+}
+
+function startTimer() {
+  if (running) return;
+  running = true;
+  timerInterval = setInterval(() => {
+    seconds--;
+    document.getElementById('timer-display').textContent = formatTime(Math.max(seconds,0));
+    if (seconds <= 0) {
+      clearInterval(timerInterval);
+      running = false;
+      if (mode === 'study') {
+        cyclesToday++;
+        document.getElementById('cycle-num').textContent = cyclesToday;
+        setMode('break');
+      } else {
+        setMode('study');
+      }
+    }
+  }, 1000);
+}
+
+function pauseTimer() { clearInterval(timerInterval); running = false; }
+function resetTimer() {
+  clearInterval(timerInterval);
+  running = false;
+  seconds = (mode==='study') ? 25*60 : 5*60;
+  document.getElementById('timer-display').textContent = formatTime(seconds);
+}
+
+const weeks = [
+  {n:1, title:"Diagnóstico y reactivación B1", focus:"Gramática base + oído", tasks:[
+    "Test EF SET completo para confirmar tu B1 real",
+    "Murphy Grammar in Use: 3 unidades de repaso (present perfect, past simple/cont, conditionals)",
+    "Crear deck de repetición espaciada con 15 palabras B1+ nuevas por día — todas con audio UK",
+    "6 Minute English todos los días, 2 veces (sin y con transcript)"]},
+  {n:2, title:"Conectores y fluidez escrita", focus:"Writing + collocations", tasks:[
+    "Aprender 20 conectores de discurso (however, moreover, nevertheless...) con pronunciación UK",
+    "Escribir 1 párrafo diario usando 3 conectores nuevos",
+    "Empezar English Collocations in Use (Intermediate)",
+    "Repaso espaciado: revisar TODAS las tarjetas de la semana 1"]},
+  {n:3, title:"Listening sin red de seguridad", focus:"Comprensión auditiva británica", tasks:[
+    "TED Talk diario: primero sin subtítulos, luego con (prioriza hablantes británicos)",
+    "Anotar 10 palabras nuevas por TED Talk al deck de repaso, con IPA británico",
+    "Murphy: passive voice + reported speech",
+    "15 min de speaking en voz alta imitando acento BBC (grabarte)"]},
+  {n:4, title:"Cierre B1+ — primer punto de control", focus:"Evaluación + consolidación", tasks:[
+    "Mini-examen B1 completo (reading+listening+writing) tipo PET",
+    "Repasar las 60 palabras nuevas acumuladas (repetición espaciada)",
+    "Identificar 3 debilidades más grandes de este mes, incluida pronunciación",
+    "Planear ajustes para el mes 2 según resultados"]},
+  {n:5, title:"Salto a vocabulario B2", focus:"Vocabulario de baja frecuencia", tasks:[
+    "Empezar Academic Word List (AWL) — 20 palabras/semana, todas con audio Cambridge UK",
+    "Leer 1 artículo de The Guardian o BBC News por día, resumir en inglés",
+    "English Vocabulary in Use Upper-Intermediate: 1 unidad/día",
+    "Hablar con italki/Tandem 2 veces esta semana — pide profesor británico si puedes"]},
+  {n:6, title:"Gramática B2 avanzada", focus:"Estructuras complejas", tasks:[
+    "Advanced Grammar in Use: inversion, cleft sentences, mixed conditionals",
+    "Escribir 1 essay de opinión de 200 palabras",
+    "Ver 1 episodio de serie británica sin subtítulos (The Crown, Sherlock, Peaky Blinders)",
+    "Repaso espaciado diario sin saltarse ningún día"]},
+  {n:7, title:"Producción oral intensiva", focus:"Speaking fluido con acento RP", tasks:[
+    "3 sesiones de speaking esta semana (italki/Tandem), 25 min cada una",
+    "Practicar describir imágenes en voz alta (formato FCE Part 2)",
+    "Grabarte hablando 3 minutos, comparar tu entonación con un clip de BBC News",
+    "Collocations: 15 nuevas esta semana, todas al repaso espaciado"]},
+  {n:8, title:"Simulacro B2 completo", focus:"Evaluación FCE", tasks:[
+    "Examen FCE completo cronometrado (las 4 destrezas)",
+    "Revisar cada error y crear tarjetas de repaso específicas",
+    "Sesión con tutor: feedback sobre tu writing, speaking y pronunciación",
+    "Ajustar plan del mes 3 según resultados del simulacro"]},
+  {n:9, title:"Puente hacia C1 — léxico de matices", focus:"Vocabulario C1 inicial", tasks:[
+    "Empezar lista de palabras C1: hedging language, idioms académicos",
+    "Leer 1 capítulo de libro en inglés nivel B2+ (The Alchemist o similar)",
+    "Practicar paráfrasis: reescribir 5 oraciones complejas con tus propias palabras",
+    "Repetición espaciada: ya deberías tener 300+ palabras en el sistema"]},
+  {n:10, title:"Argumentación y registro formal", focus:"C1 — discurso complejo", tasks:[
+    "Escribir un essay argumentativo de 300 palabras con tesis clara",
+    "Escuchar podcast nativo británico de tema complejo (BBC Radio 4)",
+    "Aprender 15 idioms/expresiones C1 esta semana, con audio UK",
+    "Sesión de debate oral con tutor sobre un tema controversial"]},
+  {n:11, title:"Precisión y matices C1", focus:"Refinamiento + fonética", tasks:[
+    "Trabajar collocations avanzadas y phrasal verbs poco comunes",
+    "Leer artículo académico o de opinión denso (The Economist, Guardian Long Read)",
+    "Practicar speaking espontáneo: hablar 5 min sin preparación sobre tema random",
+    "Shadowing: repetir frase por frase un clip de BBC News imitando ritmo y entonación"]},
+  {n:12, title:"Evaluación final del trimestre", focus:"Medición real de progreso", tasks:[
+    "Test de nivel completo (EF SET o similar) para comparar con el día 1",
+    "Examen de práctica C1 (CAE) para ver qué tan cerca estás",
+    "Reflexión escrita en inglés: qué aprendiste, qué sigue",
+    "Plantear el plan de los próximos 3 meses según resultados reales"]},
+];
+
+function renderWeeks() {
+  const tabsEl = document.getElementById('week-tabs');
+  const panelsEl = document.getElementById('week-panels');
+  weeks.forEach((w,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'wtab' + (i===0 ? ' active' : '');
+    btn.textContent = 'Semana ' + w.n;
+    btn.onclick = () => switchWeek(i);
+    btn.id = 'wbtn-'+i;
+    tabsEl.appendChild(btn);
+
+    const panel = document.createElement('div');
+    panel.className = 'week-panel' + (i===0 ? ' visible' : '');
+    panel.id = 'wpanel-'+i;
+    const tasksHTML = w.tasks.map((t, ti) => {
+      const key = 'w'+w.n+'t'+ti;
+      const done = store.learnedWords && store.taskState && store.taskState[key];
+      return `<li onclick="toggleTask('${key}', this)"><span class="task-check ${done?'done':''}" data-key="${key}">${done?'✓':''}</span><span class="task-text ${done?'done':''}">${t}</span></li>`;
+    }).join('');
+    panel.innerHTML = `
+      <div class="week-card">
+        <p class="week-tag">Semana ${w.n}</p>
+        <h3>${w.title}</h3>
+        <p class="focus">Enfoque: ${w.focus}</p>
+        <ul class="task-list">${tasksHTML}</ul>
+      </div>
+    `;
+    panelsEl.appendChild(panel);
+  });
+}
+
+function switchWeek(i) {
+  weeks.forEach((w, idx) => {
+    document.getElementById('wbtn-'+idx).classList.toggle('active', idx===i);
+    document.getElementById('wpanel-'+idx).classList.toggle('visible', idx===i);
+  });
+}
+
+if (!store.taskState) store.taskState = {};
+
+function toggleTask(key, li) {
+  const check = li.querySelector('.task-check');
+  const text = li.querySelector('.task-text');
+  const isDone = check.classList.contains('done');
+  if (isDone) {
+    check.classList.remove('done'); check.textContent = '';
+    text.classList.remove('done');
+    delete store.taskState[key];
+  } else {
+    check.classList.add('done'); check.textContent = '✓';
+    text.classList.add('done');
+    store.taskState[key] = true;
+  }
+  saveStore();
+}
+
+// ---- Pronunciación por voz (sin diccionarios externos) ----
+let ukVoice = null;
+let voicesReady = false;
+
+function pickUKVoice() {
+  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  if (!voices.length) return null;
+  // Prioridad: voces explícitamente británicas conocidas, luego cualquier en-GB
+  const preferredNames = ['Google UK English Female', 'Google UK English Male', 'Daniel', 'Kate', 'Serena', 'Arthur', 'Oliver'];
+  let v = voices.find(v => preferredNames.includes(v.name) && v.lang.toLowerCase().startsWith('en-gb'));
+  if (!v) v = voices.find(v => preferredNames.includes(v.name));
+  if (!v) v = voices.find(v => v.lang.toLowerCase() === 'en-gb');
+  if (!v) v = voices.find(v => v.lang.toLowerCase().startsWith('en-gb'));
+  if (!v) v = voices.find(v => v.lang.toLowerCase().startsWith('en')); // fallback: cualquier inglés
+  return v || null;
+}
+
+function initVoices() {
+  if (!window.speechSynthesis) return;
+  ukVoice = pickUKVoice();
+  voicesReady = true;
+}
+
+if (window.speechSynthesis) {
+  initVoices();
+  // En muchos navegadores la lista de voces carga de forma asíncrona
+  window.speechSynthesis.onvoiceschanged = initVoices;
+}
+
+function speakText(text, opts) {
+  opts = opts || {};
+  if (!window.speechSynthesis) {
+    alert('Tu navegador no soporta audio de voz integrado. Prueba en Chrome o Edge.');
+    return;
+  }
+  window.speechSynthesis.cancel(); // evita que se amontonen pronunciaciones
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = opts.rate || 0.95;
+  utter.pitch = 1;
+  if (ukVoice) utter.voice = ukVoice;
+  if (opts.onend) utter.onend = opts.onend;
+  window.speechSynthesis.speak(utter);
+}
+
+function speakWord(word) {
+  speakText(word, { rate: 0.85 });
+}
+
+const vocabLevels = {
+  b1plus: { title:"B1+ — Consolidación", words:[
+    ["achieve","/əˈtʃiːv/"],["approach","/əˈprəʊtʃ/"],["assume","/əˈsjuːm/"],["available","/əˈveɪləb(ə)l/"],
+    ["benefit","/ˈbenɪfɪt/"],["circumstance","/ˈsɜːkəmstɑːns/"],["consequence","/ˈkɒnsɪkwəns/"],["considerable","/kənˈsɪdərəb(ə)l/"],
+    ["contrast","/ˈkɒntrɑːst/"],["demonstrate","/ˈdemənstreɪt/"],["despite","/dɪˈspaɪt/"],["ensure","/ɪnˈʃʊə/"],
+    ["establish","/ɪˈstæblɪʃ/"],["factor","/ˈfæktə/"],["feature","/ˈfiːtʃə/"],["furthermore","/ˌfɜːðəˈmɔː/"],
+    ["identify","/aɪˈdentɪfaɪ/"],["involve","/ɪnˈvɒlv/"],["maintain","/meɪnˈteɪn/"],["obtain","/əbˈteɪn/"],
+    ["occur","/əˈkɜː/"],["participate","/pɑːˈtɪsɪpeɪt/"],["previous","/ˈpriːviəs/"],["process","/ˈprəʊses/"],
+    ["require","/rɪˈkwaɪə/"],["resource","/rɪˈzɔːs/"],["significant","/sɪɡˈnɪfɪkənt/"],["similar","/ˈsɪmɪlə/"],
+    ["tend","/tend/"],["whereas","/weərˈæz/"],["afford","/əˈfɔːd/"],["alternative","/ɒlˈtɜːnətɪv/"],
+    ["appropriate","/əˈprəʊpriət/"],["attitude","/ˈætɪtjuːd/"],["conclude","/kənˈkluːd/"],["contribute","/kənˈtrɪbjuːt/"],
+    ["define","/dɪˈfaɪn/"],["emphasize","/ˈemfəsaɪz/"],["evidence","/ˈevɪdəns/"],["examine","/ɪɡˈzæmɪn/"]
+  ]},
+  b2: { title:"B2 — Academic Word List", words:[
+    ["accumulate","/əˈkjuːmjʊleɪt/"],["acknowledge","/əkˈnɒlɪdʒ/"],["adjacent","/əˈdʒeɪs(ə)nt/"],["ambiguous","/æmˈbɪɡjʊəs/"],
+    ["analogy","/əˈnælədʒi/"],["anticipate","/ænˈtɪsɪpeɪt/"],["arbitrary","/ˈɑːbɪtrəri/"],["coherent","/kəʊˈhɪərənt/"],
+    ["compile","/kəmˈpaɪl/"],["comprehensive","/ˌkɒmprɪˈhensɪv/"],["conceive","/kənˈsiːv/"],["constrain","/kənˈstreɪn/"],
+    ["contradict","/ˌkɒntrəˈdɪkt/"],["controversy","/ˈkɒntrəvɜːsi/"],["convene","/kənˈviːn/"],["correlate","/ˈkɒrəleɪt/"],
+    ["credible","/ˈkredɪb(ə)l/"],["derive","/dɪˈraɪv/"],["discrete","/dɪˈskriːt/"],["domain","/dəʊˈmeɪn/"],
+    ["empirical","/ɪmˈpɪrɪk(ə)l/"],["equivalent","/ɪˈkwɪvələnt/"],["ethic","/ˈeθɪk/"],["explicit","/ɪkˈsplɪsɪt/"],
+    ["facilitate","/fəˈsɪlɪteɪt/"],["fluctuate","/ˈflʌktʃʊeɪt/"],["framework","/ˈfreɪmwɜːk/"],["fundamental","/ˌfʌndəˈment(ə)l/"],
+    ["hierarchy","/ˈhaɪərɑːki/"],["hypothesis","/haɪˈpɒθɪsɪs/"],["implicit","/ɪmˈplɪsɪt/"],["incorporate","/ɪnˈkɔːpəreɪt/"],
+    ["inevitable","/ɪnˈevɪtəb(ə)l/"],["inherent","/ɪnˈherənt/"],["integrate","/ˈɪntɪɡreɪt/"],["intrinsic","/ɪnˈtrɪnsɪk/"],
+    ["isolate","/ˈaɪsəleɪt/"],["mechanism","/ˈmekənɪz(ə)m/"],["paradigm","/ˈpærədaɪm/"],["plausible","/ˈplɔːzɪb(ə)l/"]
+  ]},
+  c1: { title:"C1 inicial — matices e idioms", words:[
+    ["arguably","/ˈɑːɡjʊəbli/"],["by and large","/baɪ ən(d) lɑːdʒ/"],["conversely","/ˈkɒnvɜːsli/"],["for the most part","/fə ðə məʊst pɑːt/"],
+    ["in light of","/ɪn laɪt ɒv/"],["insofar as","/ˌɪnsəˈfɑːr æz/"],["needless to say","/ˈniːdləs tə seɪ/"],["notwithstanding","/ˌnɒtwɪθˈstændɪŋ/"],
+    ["on the whole","/ɒn ðə həʊl/"],["presumably","/prɪˈzjuːməbli/"],["strictly speaking","/ˈstrɪktli ˈspiːkɪŋ/"],["albeit","/ɒːlˈbiːɪt/"],
+    ["henceforth","/ˌhensˈfɔːθ/"],["hitherto","/ˌhɪðəˈtuː/"],["per se","/pɜː ˈseɪ/"],["vis-à-vis","/ˌviːz ɑː ˈviː/"],
+    ["a double-edged sword","/ə ˈdʌb(ə)l edʒd sɔːd/"],["at the end of the day","/æt ði end ɒv ðə deɪ/"],["food for thought","/fuːd fə θɔːt/"],["get to the bottom of","/ɡet tə ðə ˈbɒtəm ɒv/"],
+    ["jump on the bandwagon","/dʒʌmp ɒn ðə ˈbændwæɡən/"],["once in a blue moon","/wʌns ɪn ə bluː muːn/"],["read between the lines","/riːd bɪˈtwiːn ðə laɪnz/"],["see eye to eye","/siː aɪ tə aɪ/"],
+    ["sit on the fence","/sɪt ɒn ðə fens/"],["speak volumes","/spiːk ˈvɒljuːmz/"],["the tip of the iceberg","/ðə tɪp ɒv ði ˈaɪsbɜːɡ/"],["think outside the box","/θɪŋk aʊtˈsaɪd ðə bɒks/"],
+    ["bear in mind","/beər ɪn maɪnd/"],["draw a parallel","/drɔː ə ˈpærəlel/"],["come to terms with","/kʌm tə tɜːmz wɪð/"],["fall short of","/fɔːl ʃɔːt ɒv/"],
+    ["give rise to","/ɡɪv raɪz tə/"],["stem from","/stem frɒm/"],["beg the question","/beɡ ðə ˈkwestʃ(ə)n/"],["call into question","/kɔːl ˈɪntə ˈkwestʃ(ə)n/"],
+    ["strike a balance","/straɪk ə ˈbæləns/"],["raise the bar","/reɪz ðə bɑː/"],["set a precedent","/set ə ˈpresɪdənt/"],["weigh up the pros and cons","/weɪ ʌp ðə prəʊz ən(d) kɒnz/"]
+  ]}
+};
+
+if (!store.learnedWords) store.learnedWords = [];
+
+function renderVocab() {
+  showVocab('b1plus');
+}
+
+function showVocab(level) {
+  ['b1plus','b2','c1'].forEach(l => {
+    document.getElementById('vtab-'+l).classList.toggle('active', l===level);
+  });
+  const data = vocabLevels[level];
+  const grid = document.getElementById('vocab-grid');
+  grid.innerHTML = '';
+  let learnedCount = 0;
+  data.words.forEach(([word, ipa]) => {
+    const wordKey = level + ':' + word;
+    const isLearned = store.learnedWords.includes(wordKey);
+    if (isLearned) learnedCount++;
+    const chip = document.createElement('div');
+    chip.className = 'word-chip' + (isLearned ? ' learned' : '');
+    chip.innerHTML = `<span class="w-text">${word}</span><span class="w-ipa">${ipa}</span><span class="w-link" title="Escuchar en británico">🔊</span>`;
+    chip.onclick = (e) => {
+      if (e.target.classList.contains('w-link')) {
+        speakWord(word);
+        return;
+      }
+      toggleWord(wordKey, chip);
+    };
+    grid.appendChild(chip);
+  });
+  document.getElementById('vocab-progress-label').textContent = `Aprendidas: ${learnedCount} / ${data.words.length}`;
+}
+
+function toggleWord(key, chip) {
+  const idx = store.learnedWords.indexOf(key);
+  if (idx === -1) {
+    store.learnedWords.push(key);
+    chip.classList.add('learned');
+  } else {
+    store.learnedWords.splice(idx, 1);
+    chip.classList.remove('learned');
+  }
+  saveStore();
+  const activeTab = document.querySelector('.vtab.active').id.replace('vtab-','');
+  const total = vocabLevels[activeTab].words.length;
+  const learnedInLevel = store.learnedWords.filter(k => k.startsWith(activeTab+':')).length;
+  document.getElementById('vocab-progress-label').textContent = `Aprendidas: ${learnedInLevel} / ${total}`;
+}
+
+function markDayDone() {
+  const today = new Date().toISOString().slice(0,10);
+  if (!store.history) store.history = [];
+  const alreadyToday = store.history.find(h => h.date === today);
+  if (alreadyToday) {
+    alert('Ya marcaste hoy como completado.');
+    return;
+  }
+  store.history.push({ date: today, hours: 1 });
+  store.totalHours = (store.totalHours || 0) + 1;
+  saveStore();
+  renderProgress();
+}
+
+function computeStreak() {
+  if (!store.history || store.history.length === 0) return 0;
+  const dates = store.history.map(h => h.date).sort().reverse();
+  let streak = 0;
+  let cursor = new Date();
+  for (let i = 0; i < dates.length; i++) {
+    const expected = cursor.toISOString().slice(0,10);
+    if (dates[i] === expected) {
+      streak++;
+      cursor.setDate(cursor.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+function renderProgress() {
+  const days = store.history ? store.history.length : 0;
+  const hours = store.totalHours || 0;
+  const streak = computeStreak();
+  document.getElementById('stat-days').textContent = days + ' / 84';
+  document.getElementById('stat-hours').textContent = hours + ' / 90';
+  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('stat-calls').textContent = (store.callStats && store.callStats.callsCompleted) || 0;
+
+  const listEl = document.getElementById('history-list');
+  if (!store.history || store.history.length === 0) {
+    listEl.innerHTML = '<p style="font-size:12px;color:var(--muted)">Aún no hay sesiones registradas.</p>';
+    return;
+  }
+  const sorted = [...store.history].sort((a,b) => b.date.localeCompare(a.date));
+  listEl.innerHTML = sorted.map(h => `<div class="history-row"><span class="d">${h.date}</span><span class="v">${h.hours}h completada</span></div>`).join('');
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'mi_progreso_ingles_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      store = Object.assign({ history: [], learnedWords: [], totalHours: 0, taskState: {}, callStats: { callsCompleted: 0, totalCorrections: 0 } }, imported);
+      saveStore();
+      renderProgress();
+      alert('Datos importados correctamente.');
+      location.reload();
+    } catch (err) {
+      alert('El archivo no es válido.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAllData() {
+  if (confirm('¿Seguro que quieres borrar todo tu progreso? Esta acción no se puede deshacer. Considera exportar primero.')) {
+    localStorage.removeItem(STORE_KEY);
+    location.reload();
+  }
+}
+
+// ============== SIMULADOR DE LLAMADAS ==============
+
+const callScenarios = [
+  { id:'restaurant', icon:'🍽️', title:'Reservar una mesa', level:'B1', caller:'Recepcionista del restaurante',
+    lines:[
+      "Good evening, thank you for calling The Crown Restaurant. How can I help you?",
+      "Certainly. For how many people, and what time would you like the table?",
+      "And could I have your name, please?",
+      "Perfect, your table is booked. Is there anything else I can help you with?",
+      "You're welcome. We look forward to seeing you. Goodbye!"
+    ],
+    hints:[
+      "I'd like to book a table, please.",
+      "A table for two at 8 pm, please.",
+      "My name is...",
+      "No, that's all, thank you.",
+      "Goodbye, see you then!"
+    ]
+  },
+  { id:'interview', icon:'💼', title:'Entrevista de trabajo', level:'B2', caller:'Sarah, de Recursos Humanos',
+    lines:[
+      "Hello, this is Sarah from Bright Solutions. Am I speaking with you?",
+      "Great. Thank you for your interest in the position. Could you tell me a bit about your previous experience?",
+      "That's interesting. Why are you looking to leave your current job?",
+      "I see. When would you be available to start, if we move forward?",
+      "Thank you very much. We'll be in touch within a week. Have a great day!"
+    ],
+    hints:[
+      "Yes, this is... speaking.",
+      "I have worked as a... for the last... years.",
+      "I'm looking for new challenges and opportunities to grow.",
+      "I could start in two weeks.",
+      "Thank you, have a great day too!"
+    ]
+  },
+  { id:'complaint', icon:'📦', title:'Reclamo de un pedido', level:'B1', caller:'Servicio al cliente',
+    lines:[
+      "Hello, thank you for calling customer service. How can I assist you today?",
+      "I'm sorry to hear that. Could you tell me your order number, please?",
+      "I understand your frustration. We can send a replacement or give you a refund — which would you prefer?",
+      "Alright, I've processed that for you. Is there anything else?",
+      "Thank you for your patience. Have a nice day. Goodbye!"
+    ],
+    hints:[
+      "I received the wrong item in my order.",
+      "My order number is...",
+      "I'd prefer a replacement, please.",
+      "No, that's everything, thank you.",
+      "Goodbye, thanks for your help!"
+    ]
+  },
+  { id:'friend', icon:'☕', title:'Llamada con un amigo', level:'A2-B1', caller:'Tu amigo/a',
+    lines:[
+      "Hey! How's it going? Long time no talk!",
+      "That sounds great. So, what are you up to this weekend?",
+      "Nice! Do you want to grab a coffee or watch a movie together?",
+      "Perfect, let's say Saturday afternoon then?",
+      "Awesome, see you then. Take care, bye!"
+    ],
+    hints:[
+      "I'm good, thanks! How about you?",
+      "Not much, just relaxing. What about you?",
+      "Sure, let's grab a coffee!",
+      "Saturday afternoon works for me.",
+      "See you then, bye!"
+    ]
+  },
+  { id:'travel', icon:'✈️', title:'Agencia de viajes', level:'B2', caller:'Agente de viajes',
+    lines:[
+      "Good morning, Wanderlust Travel Agency, how may I help you?",
+      "Sure, where are you thinking of travelling to, and for how many people?",
+      "Got it. Do you have a budget range in mind?",
+      "Great, I'll send you some options by email. Could you confirm your email address?",
+      "Perfect, thank you. We'll be in touch soon. Goodbye!"
+    ],
+    hints:[
+      "I'd like some information about flights, please.",
+      "I'm thinking of going to... for two people.",
+      "My budget is around...",
+      "Sure, my email is...",
+      "Thank you, goodbye!"
+    ]
+  }
+];
+
+// Patrones de errores comunes de hispanohablantes (no es un análisis gramatical completo)
+const CORRECTION_PATTERNS = [
+  { re: /\bi have (\d{1,2}) years\b/i, fix: (m)=> `I am ${m[1]} years old`, tip: "Para decir la edad en inglés se usa el verbo \"to be\" (am/is/are), no \"have\"." },
+  { re: /\bi am agree\b/i, fix: ()=> "I agree", tip: "\"Agree\" ya funciona como verbo; no se usa con \"am\"." },
+  { re: /\bhe don't\b/i, fix: ()=> "he doesn't", tip: "Con \"he/she/it\" se usa \"doesn't\", no \"don't\"." },
+  { re: /\bshe don't\b/i, fix: ()=> "she doesn't", tip: "Con \"he/she/it\" se usa \"doesn't\", no \"don't\"." },
+  { re: /\bit don't\b/i, fix: ()=> "it doesn't", tip: "Con \"he/she/it\" se usa \"doesn't\", no \"don't\"." },
+  { re: /\bmore better\b/i, fix: ()=> "better", tip: "\"Better\" ya es comparativo; no se combina con \"more\"." },
+  { re: /\bmore worse\b/i, fix: ()=> "worse", tip: "\"Worse\" ya es comparativo; no se combina con \"more\"." },
+  { re: /\bpeople is\b/i, fix: ()=> "people are", tip: "\"People\" se trata como plural, así que va con \"are\"." },
+  { re: /\bsince (\d+|a|two|three|four|five|six) (years|months|weeks|days)\b/i, fix: (m,full)=> full.replace(/since/i,'for'), tip: "Para una duración (3 años, 2 meses...) se usa \"for\"; \"since\" se usa con un punto en el tiempo (since 2020, since Monday)." },
+  { re: /\bdon't have nothing\b/i, fix: ()=> "don't have anything", tip: "En inglés no se usan dos negaciones juntas." },
+  { re: /\bdoesn't have nothing\b/i, fix: ()=> "doesn't have anything", tip: "En inglés no se usan dos negaciones juntas." },
+  { re: /\bmust to\b/i, fix: ()=> "must", tip: "\"Must\" nunca va seguido de \"to\"." },
+  { re: /\bmake a party\b/i, fix: ()=> "have a party", tip: "En inglés se dice \"have a party\", no \"make a party\"." },
+  { re: /\bin the night\b/i, fix: ()=> "at night", tip: "La expresión correcta es \"at night\"." },
+  { re: /\bi go to home\b/i, fix: ()=> "I go home", tip: "Con \"home\" no se usa \"to\": se dice simplemente \"go home\"." },
+  { re: /\bdid (\w+) went\b/i, fix:(m)=> `did ${m[1]} go`, tip: "Después de \"did\" el verbo va en infinitivo: \"go\", no \"went\"." },
+  { re: /\bdid (\w+) came\b/i, fix:(m)=> `did ${m[1]} come`, tip: "Después de \"did\" el verbo va en infinitivo: \"come\", no \"came\"." },
+  { re: /\bdid (\w+) had\b/i, fix:(m)=> `did ${m[1]} have`, tip: "Después de \"did\" el verbo va en infinitivo: \"have\", no \"had\"." },
+  { re: /\bdid (\w+) saw\b/i, fix:(m)=> `did ${m[1]} see`, tip: "Después de \"did\" el verbo va en infinitivo: \"see\", no \"saw\"." },
+  { re: /\bi am boring\b/i, fix: ()=> "I am bored", tip: "\"Boring\" describe algo que aburre a otros; para decir que tú te sientes así se usa \"bored\"." },
+  { re: /\bi am exciting\b/i, fix: ()=> "I am excited", tip: "\"Exciting\" describe algo que emociona a otros; tú dirías \"excited\"." },
+  { re: /\bi am interesting\b/i, fix: ()=> "I am interested", tip: "\"Interesting\" describe algo que interesa a otros; tú dirías \"interested\"." },
+  { re: /\bi am confusing\b/i, fix: ()=> "I am confused", tip: "\"Confusing\" describe algo que confunde a otros; tú dirías \"confused\"." },
+];
+
+function checkGrammar(text) {
+  const found = [];
+  const seen = new Set();
+  CORRECTION_PATTERNS.forEach(p => {
+    if (!p.fix) return;
+    const m = text.match(p.re);
+    if (m) {
+      const corrected = p.fix(m, m[0]);
+      const key = p.re.toString();
+      if (corrected && !seen.has(key)) {
+        seen.add(key);
+        found.push({ wrong: m[0], right: corrected, tip: p.tip });
+      }
+    }
+  });
+  // Heurística genérica: pregunta sin auxiliar/wh-word al inicio
+  const trimmed = text.trim();
+  if (/\?\s*$/.test(trimmed)) {
+    const firstWord = (trimmed.match(/^[a-zA-Z']+/) || [''])[0].toLowerCase();
+    const startersOk = ['what','where','when','why','who','whom','whose','which','how','do','does','did','is','are','was','were','am','can','could','will','would','should','shall','have','has','had','may','might','must'];
+    if (firstWord && !startersOk.includes(firstWord) && found.length < 3) {
+      found.push({ wrong: trimmed, right: null, tip: "Revisa el orden de la pregunta: en inglés casi siempre empieza con un auxiliar (do/does/did, is/are...) o una palabra interrogativa (what, where, why...)." });
+    }
+  }
+  return found;
+}
+
+let currentCall = null; // { scenario, stepIndex, transcript, correctionsCount, repliesCount, hintShown }
+let recognition = null;
+let isRecording = false;
+
+function renderCallGrid() {
+  document.getElementById('call-intro').style.display = 'block';
+  document.getElementById('call-active').style.display = 'none';
+  document.getElementById('call-summary').style.display = 'none';
+  const grid = document.getElementById('call-grid');
+  grid.innerHTML = '';
+  callScenarios.forEach((sc, idx) => {
+    const card = document.createElement('div');
+    card.className = 'call-card';
+    card.innerHTML = `<div class="cc-icon">${sc.icon}</div><div class="cc-title">${sc.title}</div><div class="cc-level">Nivel ${sc.level} · con ${sc.caller}</div>`;
+    card.onclick = () => startCall(idx);
+    grid.appendChild(card);
+  });
+}
+
+function startCall(idx) {
+  const scenario = callScenarios[idx];
+  currentCall = { scenario, stepIndex: 0, correctionsCount: 0, repliesCount: 0, hintShown: false };
+  document.getElementById('call-intro').style.display = 'none';
+  document.getElementById('call-summary').style.display = 'none';
+  document.getElementById('call-active').style.display = 'flex';
+  document.getElementById('call-with-name').textContent = scenario.caller;
+  document.getElementById('call-status').textContent = 'Llamando…';
+  document.getElementById('call-transcript').innerHTML = '';
+  document.getElementById('call-text-input').value = '';
+  document.getElementById('mic-note').textContent = '';
+  setTimeout(() => playCallerLine(), 900); // pequeña pausa simulando que conecta la llamada
+}
+
+function playCallerLine() {
+  const { scenario, stepIndex } = currentCall;
+  const line = scenario.lines[stepIndex];
+  document.getElementById('call-status').textContent = 'En llamada';
+  appendBubble('caller', line);
+  speakText(line, { rate: 0.95 });
+  const hintRow = document.getElementById('call-hint-row');
+  hintRow.style.display = scenario.hints && scenario.hints[stepIndex] ? 'flex' : 'none';
+  document.getElementById('call-hint-row').querySelector('.call-hint-btn') && (document.getElementById('call-hint-row').querySelector('.call-hint-btn').textContent = '💡 Ver idea de respuesta');
+  currentCall.hintShown = false;
+}
+
+function toggleHint() {
+  const { scenario, stepIndex, hintShown } = currentCall;
+  const btn = document.querySelector('.call-hint-btn');
+  if (!hintShown) {
+    btn.textContent = '💡 ' + scenario.hints[stepIndex];
+    currentCall.hintShown = true;
+  } else {
+    btn.textContent = '💡 Ver idea de respuesta';
+    currentCall.hintShown = false;
+  }
+}
+
+function appendBubble(role, text) {
+  const transcript = document.getElementById('call-transcript');
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble ' + role;
+  const speakIcon = role === 'caller' ? `<span class="b-speak" title="Escuchar de nuevo" onclick="speakText(${JSON.stringify(text)})">🔊</span>` : '';
+  bubble.innerHTML = `${text}${speakIcon}`;
+  transcript.appendChild(bubble);
+  transcript.scrollTop = transcript.scrollHeight;
+  return bubble;
+}
+
+function appendCorrectionBox(corrections) {
+  const transcript = document.getElementById('call-transcript');
+  const box = document.createElement('div');
+  if (!corrections.length) {
+    box.className = 'correction-box ok';
+    box.innerHTML = `<div class="cb-row">✅ No detecté errores comunes en esa frase. ¡Sigue así!</div>`;
+  } else {
+    box.className = 'correction-box';
+    box.innerHTML = corrections.map(c => `
+      <div class="cb-row">
+        <div class="cb-wrong">❌ ${c.wrong}</div>
+        ${c.right ? `<div class="cb-right">✅ ${c.right}</div>` : ''}
+        <div class="cb-tip">${c.tip}</div>
+      </div>`).join('');
+  }
+  transcript.appendChild(box);
+  transcript.scrollTop = transcript.scrollHeight;
+}
+
+function submitCallResponse() {
+  const input = document.getElementById('call-text-input');
+  const text = input.value.trim();
+  if (!text || !currentCall) return;
+  appendBubble('user', text);
+  const corrections = checkGrammar(text);
+  currentCall.correctionsCount += corrections.length;
+  currentCall.repliesCount += 1;
+  appendCorrectionBox(corrections);
+  input.value = '';
+  document.getElementById('call-hint-row').style.display = 'none';
+
+  currentCall.stepIndex += 1;
+  if (currentCall.stepIndex < currentCall.scenario.lines.length) {
+    document.getElementById('call-status').textContent = 'Escribiendo…';
+    setTimeout(() => playCallerLine(), 1100);
+  } else {
+    setTimeout(() => endCall(false), 800);
+  }
+}
+
+function endCall(hungUpEarly) {
+  if (!currentCall) { renderCallGrid(); return; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  stopMic();
+  document.getElementById('call-active').style.display = 'none';
+  document.getElementById('call-summary').style.display = 'flex';
+
+  if (!store.callStats) store.callStats = { callsCompleted: 0, totalCorrections: 0 };
+  store.callStats.callsCompleted += 1;
+  store.callStats.totalCorrections += currentCall.correctionsCount;
+  saveStore();
+
+  const summaryEl = document.getElementById('call-summary-text');
+  if (hungUpEarly) {
+    summaryEl.textContent = `Colgaste antes de terminar la llamada con ${currentCall.scenario.caller}. Respondiste ${currentCall.repliesCount} vez(ces) con ${currentCall.correctionsCount} corrección(es) detectada(s). ¡Inténtalo de nuevo cuando quieras!`;
+  } else {
+    summaryEl.textContent = `Completaste la llamada con ${currentCall.scenario.caller}. Respondiste ${currentCall.repliesCount} vez(ces) y se detectaron ${currentCall.correctionsCount} corrección(es) en total. ${currentCall.correctionsCount === 0 ? '¡Excelente, ninguna en esta llamada!' : 'Revisa los tips en rojo y vuelve a intentar la misma llamada para mejorar.'}`;
+  }
+  currentCall = null;
+}
+
+// ---- Micrófono (Web Speech API) ----
+function getSpeechRecognition() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+
+function toggleMic() {
+  const SR = getSpeechRecognition();
+  if (!SR) {
+    document.getElementById('mic-note').textContent = 'Tu navegador no soporta reconocimiento de voz. Usa el campo de texto, o prueba en Chrome.';
+    return;
+  }
+  if (isRecording) {
+    stopMic();
+    return;
+  }
+  // El micrófono requiere un contexto seguro (https o localhost). Si abriste
+  // este archivo directamente desde tu computadora (file://), el navegador
+  // bloquea el acceso y no pasa nada visible, así que lo avisamos aquí.
+  if (location.protocol === 'file:' || (window.isSecureContext === false)) {
+    document.getElementById('mic-note').textContent = '⚠️ El micrófono no funciona abriendo el archivo directamente (file://). Tu navegador lo bloquea por seguridad. Usa el campo de texto para escribir tu respuesta, o sube este archivo a un hosting/servidor (http/https) para poder usar el micrófono.';
+    return;
+  }
+  try {
+    recognition = new SR();
+    recognition.lang = 'en-GB';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    recognition.onstart = () => {
+      isRecording = true;
+      document.getElementById('mic-btn').classList.add('recording');
+      document.getElementById('mic-note').textContent = 'Escuchando… habla ahora.';
+    };
+    recognition.onresult = (e) => {
+      const transcriptText = e.results[0][0].transcript;
+      document.getElementById('call-text-input').value = transcriptText;
+      document.getElementById('mic-note').textContent = 'Listo. Pulsa "Enviar" o edita el texto antes de enviarlo.';
+    };
+    recognition.onerror = (e) => {
+      isRecording = false;
+      document.getElementById('mic-btn').classList.remove('recording');
+      let msg = 'No se pudo capturar audio (' + e.error + ').';
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        msg = '⚠️ El navegador bloqueó el acceso al micrófono. Revisa los permisos del sitio (ícono de candado/cámara en la barra de direcciones) y permite el micrófono.';
+      } else if (e.error === 'no-speech') {
+        msg = 'No detecté que hablaras. Intenta de nuevo y habla justo después de pulsar el micrófono.';
+      }
+      document.getElementById('mic-note').textContent = msg + ' También puedes escribir tu respuesta.';
+    };
+    recognition.onend = () => {
+      isRecording = false;
+      document.getElementById('mic-btn').classList.remove('recording');
+    };
+    recognition.start();
+  } catch (err) {
+    isRecording = false;
+    document.getElementById('mic-btn').classList.remove('recording');
+    document.getElementById('mic-note').textContent = '⚠️ No se pudo iniciar el micrófono en este navegador/contexto. Usa el campo de texto para responder.';
+  }
+}
+
+function stopMic() {
+  if (recognition && isRecording) {
+    try { recognition.stop(); } catch(e) {}
+  }
+  isRecording = false;
+  const micBtn = document.getElementById('mic-btn');
+  if (micBtn) micBtn.classList.remove('recording');
+}
+
+renderWeeks();
+renderVocab();
+renderProgress();
+</script>
+</body>
+</html>
